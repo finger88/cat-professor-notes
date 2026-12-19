@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>录音里的我，怎么听着不一样？｜小猫解释万物</title>
+  <style>
+    :root {
+      --ink: #213942;
+      --sea: #056761;
+      --red: #a53721;
+      --pencil: #b5c6be;
+      --paper: #fffaf0;
+      --book: "Songti SC", STSong, "Noto Serif CJK SC", serif;
+      --pen: "Kaiti SC", STKaiti, KaiTi, "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: #e6efed;
+      margin: 0;
+      font: 36px/1.74 var(--pen);
+      letter-spacing: 0;
+      color: var(--ink);
+      line-break: strict;
+    }
+    main {
+      background: var(--paper);
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 min(5%, 54px) 2em;
+      box-shadow: 0 0 44px #173e3d12;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 1.22em 0 .6em;
+      border-bottom: 2px solid;
+      color: var(--sea);
+      font: 700 21px/1.5 var(--book);
+    }
+    header span:last-child { color: var(--red); }
+    h1, h2, p, blockquote, figure { margin: 0; }
+    h1, h2, blockquote { font-family: var(--book); font-weight: 700; text-wrap: balance; }
+    h1 { font-size: 54px; line-height: 1.3; margin-bottom: .46em; }
+    h1 span { display: block; color: var(--red); }
+    h2 { color: var(--sea); font-size: 1.26em; line-height: 1.45; margin-bottom: .55em; }
+    .intro p span, .replay h2 span { display: inline-block; }
+    p { text-wrap: pretty; }
+    p + p, p + blockquote, blockquote + p { margin-top: .62em; }
+    strong {
+      background: linear-gradient(transparent 74%, #face618c 74% 94%, transparent 94%);
+      color: var(--ink);
+    }
+    blockquote { color: var(--red); line-height: 1.66; }
+    section, footer { padding: 1.3em 0; }
+    .spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.16em;
+      align-items: center;
+    }
+    .spread > * { min-width: 0; }
+    .spread .story { font-size: .87em; }
+    .spread + .spread, footer { border-top: 2px dashed var(--pencil); }
+    .opening { grid-template-columns: 1.03fr 1fr; row-gap: .6em; padding-top: 1em; }
+    .opening .intro { align-self: end; }
+    .opening .song { align-self: start; }
+    .opening figure { grid-column: 2; grid-row: 1 / 3; }
+    .replay figure { grid-column: 1; grid-row: 1; }
+    .replay .story { grid-column: 2; }
+    figure { position: relative; }
+    img { width: 100%; height: auto; display: block; }
+    .taped::before {
+      content: "";
+      position: absolute;
+      height: .64em;
+      width: 3.4em;
+      top: -.26em;
+      left: calc(50% - 1.7em);
+      transform: rotate(-4deg);
+      background: repeating-linear-gradient(90deg, #f9cd70c7 0 10px, #f3bc58c7 10px 12px);
+    }
+    .turn {
+      padding: 1em 1.15em;
+      background: repeating-linear-gradient(transparent 0 calc(1.75em - 1px), #2b796719 calc(1.75em - 1px) 1.75em), #ecf5ec;
+      line-height: 1.75;
+      border-block: 2px solid #91b8ac;
+    }
+    .turn h2 { font-size: 1.12em; }
+    .turn p + p { margin-top: .4em; }
+    .paths { padding-bottom: .6em; }
+    .paths .spread { margin: .92em 0; }
+    .air { color: #006882; }
+    .body { color: #9c4e03; }
+    .line { margin-block: .85em; border-left: 5px solid #e59a33; padding-left: .75em; }
+    details {
+      margin-top: 1.5em;
+      border-block: 1px solid var(--pencil);
+      padding: .5em .1em;
+      font: 24px/1.8 "PingFang SC", sans-serif;
+    }
+    summary { font-weight: 600; color: var(--sea); cursor: pointer; line-height: 1.6; padding-block: .42em; }
+    details p { margin: .5em 0; }
+    a { color: var(--sea); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    footer { padding-bottom: 0; }
+    footer .spread { gap: .9em; grid-template-columns: 1.1fr 1fr; }
+    footer img { mix-blend-mode: multiply; }
+    footer blockquote { font-size: 1.1em; color: var(--sea); }
+    .last { margin-top: 1em; text-align: center; font-size: .86em; }
+    @media (max-width: 1030px) {
+      body { font-size: 32px; }
+      h1 { font-size: 47px; }
+    }
+    @media (max-width: 900px) {
+      body { font-size: 28px; }
+      main { padding-inline: 6%; }
+      h1 { font-size: 54px; }
+      .spread, footer .spread { display: flex; flex-direction: column; gap: .95em; align-items: stretch; }
+      .spread .story { font-size: 1em; }
+      figure { width: 100%; max-width: 540px; margin-inline: auto; }
+      .replay figure { order: -1; }
+      .opening .story { align-self: stretch; }
+      .last { text-align: left; }
+      details { font-size: 20px; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 21px; }
+      main { padding-inline: 5.2%; }
+      header { font-size: 15px; }
+      h1 { font-size: 40px; }
+      .turn { padding: 1em .78em; }
+      .opening { padding-top: .9em; }
+      details { font-size: 16px; }
+    }
+    @media (max-width: 380px) {
+      body { font-size: 19px; }
+      h1 { font-size: 33px; }
+      header { font-size: 14px; }
+    }
+    @media print {
+      body, .spread .story { background: white; font-size: 18px; }
+      main { box-shadow: none; padding: 0; }
+      h1 { font-size: 32px; }
+      figure, .spread, .turn { break-inside: avoid; }
+      figure { max-width: 320px; margin-inline: auto; }
+      h2 { break-after: avoid; }
+      details { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><span>小猫解释万物</span><span>喵博士的摇篮曲</span></header>
+  <article>
+    <section class="spread opening">
+      <div class="story intro">
+        <h1>录音里的我，<span>怎么听着不一样？</span></h1>
+        <p>兔兔，你用耳朵发现的这件怪事，<span>小黑猫米粒</span>是用小屁股发现的。</p>
+      </div>
+      <figure class="taped">
+        <img src="assets/scene-1.webp" width="864" height="1080" alt="喵博士闭着眼哼歌，鼻尖飘着蓝音符。下巴底下的红吊床微微颤动，米粒蜷在里面。桌上的黄录音机亮着红灯。">
+      </figure>
+      <div class="story song">
+        <p>她的吊床系在我下巴底下的两撮白毛上。我一哼<strong>“嗯……”</strong>，小床就轻轻颤起来。</p>
+        <p>可每晚唱摇篮曲，先睡着的总是我。今晚，我把这首歌录了下来。</p>
+      </div>
+    </section>
+
+    <section class="spread replay">
+      <div class="story">
+        <h2>“喵博士，<span>你漏录了一个字！”</span></h2>
+        <p>我刚按下播放键，米粒就坐了起来。</p>
+        <p>“不可能。整首歌就一个字。你听！”</p>
+        <p>我一声没哼。录音机唱道：“嗯……”</p>
+        <blockquote>“摇篮曲的那个‘摇’呢？”</blockquote>
+        <p>咦，歌还在唱，床却不颤了。我竖起耳朵。录音机里的“嗯”，听着也跟我自己哼的时候不一样。</p>
+      </div>
+      <figure>
+        <img src="assets/scene-2.webp" width="864" height="1080" alt="同一张吊床静了下来。音符从黄录音机的喇叭里冒出来。米粒坐起身，和喵博士大眼瞪小眼。">
+      </figure>
+    </section>
+
+    <section class="turn">
+      <h2>兔兔，借我两根手指，找找那个“摇”。</h2>
+      <p>你和爸爸各把两根手指轻轻搭在<strong>自己的喉咙前面</strong>，不用按。</p>
+      <p>先请爸爸哼一声“嗯……”。手指留在原地，换你哼。</p>
+      <p>两回，耳朵都听见了。<strong>哪一回，你的手指底下也在颤？</strong></p>
+    </section>
+
+    <section class="paths">
+      <h2>一声“嗯”，怎么走了两条路？</h2>
+      <p>你哼的时候，喉咙里的两片<strong>声带</strong>在飞快地颤动。这种来来回回的小动作，叫作<strong>振动</strong>。</p>
+      <p>米粒顺着吊床绳爬上去一瞧。嚯，好多小猫！一条路上的小猫醒着，另一条路上的，居然全睡着了。</p>
+      <div class="spread">
+        <figure>
+          <img src="assets/scene-3.webp" width="864" height="1080" alt="从同一声哼唱出发，蓝色的空气小猫爪碰爪，金黄色的小猫紧挨着睡成一座颤动的桥，两条路都通到同一座螺旋小屋。">
+        </figure>
+        <div class="story">
+          <p><b class="air">蓝色的空气小猫</b>在原地一推一松，挨个儿把振动传下去。空气里的振动传到你的耳朵，带着耳朵里的一面小鼓也颤起来。它叫<strong>鼓膜</strong>。</p>
+          <p><b class="body">金色的小猫</b>挨得紧紧的，睡成了一座骨头桥。桥这头一颤，那头也跟着颤。它们连眼皮都不用抬一下。</p>
+        </div>
+      </div>
+      <p>兔兔，还记得刚才手指放在哪儿吗？你哼歌时，振动不光能传到指尖，还能顺着头部的骨头和周围软软的地方，传到耳朵深处。走骨头这条路，叫作<strong>骨传导</strong>。</p>
+      <p>两条路的振动，最后都到了那座小小的螺旋屋。你耳朵里真有这么个地方，叫<strong>耳蜗</strong>。</p>
+      <p>两路合在一起，你听到的还是<strong>一声</strong>“嗯”。</p>
+    </section>
+
+    <section>
+      <h2>录音机坐在哪条路旁边？</h2>
+      <p>米粒低头看了看桌子，又仰头看了看我。</p>
+      <blockquote class="line">“它又没长在你下巴上！”</blockquote>
+      <p>对呀。桌上那台录音机的麦克风，主要收下了<strong>从空气里传来的声音</strong>。</p>
+      <p>放录音时，喇叭让空气重新振动起来。可我没在哼，声带歇着呢。米粒的小床没等到那个“摇”，我的耳蜗也没等到<strong>金桥送来的那一份</strong>。</p>
+      <p>那我把音量拧大一点呢？</p>
+      <p>米粒叹了口气：“现在，床没摇，觉也睡不着了。”</p>
+      <p>原来，一声“嗯”里，也藏着低低的声音和高高的声音。两条路传它们的本领可不一样。身体这条路，常让<strong>低低的那一层</strong>更明显。</p>
+      <p>所以，自己说话时，声音听着可能更厚实。换成录音，听着就可能薄一点、亮一点。光把声音放大，可添不回那条路。</p>
+      <p><strong>两个声音都是你。</strong>爸爸平常听你说话，也主要靠空气传声，所以录音往往更像他听见的你。</p>
+      <details>
+        <summary>给大探险家：手指摸到的就是骨传导吗？</summary>
+        <p>指尖感觉到的是发声时局部的机械振动。它提示身体也在振动，不等于测到了传进内耳的骨导声。没有摸清也没关系，不用加力。可以安静听一小段已有的录音，再和自己哼的时候比一比。</p>
+        <p>空气传导的振动经鼓膜和听小骨到达耳蜗；自己发声时，头部的骨骼和组织也能把振动传到内耳。图里的蓝路和金桥画的是这两种传声途径，不是两份独立的嗓音。这里说的是普通麦克风录音、用喇叭回放。</p>
+        <p>两路对不同声音、不同频率的贡献不相同。“薄一点”说的是音色可能有变化，并非录音一定把音调升高。设备和距离也影响录音，所以不必把它当作旁人听到的精确副本。</p>
+        <p>查证：<a href="https://www.u-tokyo.ac.jp/focus/en/features/z1304_00237.html">东京大学：自己的声音怎样传到耳朵</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20707445/">Reinfeldt 等：不同语音的两路传导</a> · <a href="https://whyy.org/segments/why-do-our-recorded-voices-sound-strange-to-us/">WHYY：低频与自听</a> · <a href="https://www.nasa.gov/wp-content/uploads/2020/04/good_vibrations.pdf">NASA：指尖感受振动</a> · <a href="https://link.springer.com/article/10.3758/s13428-023-02139-9">录音设备的影响</a>。</p>
+      </details>
+    </section>
+
+    <section class="spread goodnight">
+      <div class="story">
+        <h2>“今晚，换我哄你。”</h2>
+        <p>米粒解下吊床，当小被子披在背上。她把一只爪子轻轻搭在自己的喉咙上。</p>
+        <blockquote>“嗯……”</blockquote>
+        <p>我听见了。她也听见了。</p>
+        <p>兔兔，这一回，<strong>谁的金桥在颤呀？</strong></p>
+      </div>
+      <figure class="taped">
+        <img src="assets/scene-4.webp" width="864" height="1080" alt="米粒坐在喵博士的爪子上，摸着自己的喉咙哼歌。喵博士摘下眼镜，睡着了。">
+      </figure>
+    </section>
+  </article>
+
+  <footer>
+    <div class="spread">
+      <figure>
+        <img src="assets/mind-map.webp" width="864" height="1080" alt="上排：自己哼时，蓝色空气路和金色身体路都通向耳蜗。下排：听录音机回放，声音主要沿蓝色空气路到达耳蜗。">
+      </figure>
+      <blockquote>录音机记住了空气里的你，<br>你一开口，还能听见身体里一起颤动的你。</blockquote>
+    </div>
+    <p class="last">那天晚上，唱到第二个“嗯”，我就睡着了。</p>
+  </footer>
+</main>
+</body>
+</html>
