@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>铁和铜为什么都会生锈？｜小猫解释万物</title>
+  <style>
+    :root {
+      --ink: #193747;
+      --rust: #aa3c16;
+      --copper: #00695d;
+      --paper: #fffdf5;
+      --pencil: #9bbdb8;
+      --book: "Songti SC", STSong, "Noto Serif CJK SC", serif;
+      --pen: "Kaiti SC", STKaiti, KaiTi, "PingFang SC", sans-serif;
+      --label: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 36px/1.65 var(--pen);
+      letter-spacing: 0;
+      line-break: strict;
+      color: var(--ink);
+      background: #dceeed;
+    }
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 min(5%, 54px) 1em;
+      background-color: var(--paper);
+      box-shadow: 0 0 44px #19374714;
+    }
+    header {
+      display: flex;
+      gap: .75em;
+      align-items: center;
+      color: var(--copper);
+      border-bottom: 2px solid;
+      padding: 1.16em 0 .68em;
+      font: bold 22px/1.5 var(--book);
+    }
+    header::before {
+      content: "";
+      order: 1;
+      flex: 1;
+      height: .32em;
+      background: repeating-linear-gradient(90deg, var(--pencil) 0 .38em, transparent .38em .8em);
+    }
+    header span:last-child { order: 2; color: var(--rust); }
+    h1, h2, p, blockquote, figure { margin: 0; }
+    h1, h2, blockquote {
+      font: bold 1em/1.56 var(--book);
+      text-wrap: balance;
+    }
+    h1 { font-size: 1.72em; margin-bottom: .4em; line-height: 1.27; }
+    h2 { color: var(--copper); font-size: 1.22em; margin-bottom: .46em; line-height: 1.42; }
+    p { text-wrap: pretty; }
+    p + p, p + blockquote, blockquote + p { margin-top: .5em; }
+    blockquote, .rust { color: var(--rust); }
+    b, .copper { color: var(--copper); }
+    .rust, .copper { font-weight: bold; }
+    .air { color: #145b94; }
+    strong { background: linear-gradient(transparent 72%, #ffda72ab 72% 96%, transparent 96%); }
+    section, footer { padding-block: 1.24em; }
+    .cover { border-bottom: 2px dashed var(--pencil); padding-block: 1em; }
+    .spread {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .7em 1.04em;
+      align-items: center;
+    }
+    section .spread { margin-block: .88em; }
+    .spread .lead { align-self: end; }
+    .spread .tail { align-self: start; }
+    .lead + figure { grid-area: 1 / 2 / 3 / 3; }
+    figure { position: relative; }
+    section figure {
+      padding: .18em;
+      background: white;
+      box-shadow: 0 3px 13px #17394020;
+    }
+    section figure::before {
+      content: "";
+      position: absolute;
+      width: 3.2em;
+      height: .66em;
+      top: -.26em;
+      left: calc(50% - 1.6em);
+      background: repeating-linear-gradient(90deg, #f6c454cd 0 7px, #ffe193d4 7px 11px);
+      transform: rotate(-4deg);
+    }
+    .cover figure::before, .mill figure::before {
+      transform: rotate(4deg);
+      background: repeating-linear-gradient(90deg, #4eaa99bf 0 7px, #9bd2bfcf 7px 11px);
+    }
+    img { display: block; width: 100%; height: auto; }
+    .sea {
+      background: #e1f3f5;
+      margin-inline: -5.5555%;
+      padding-inline: 5.5555%;
+      border-block: 2px solid #a6c9d2;
+    }
+    .sea h2 { color: #154f75; }
+    .mill h2 { color: #69468b; }
+    .sound {
+      display: flex;
+      gap: .46em;
+      align-items: center;
+      font: bold 1.05em/1.46 var(--book);
+      color: var(--rust);
+    }
+    button {
+      flex: none;
+      width: 1.98em;
+      min-width: 46px;
+      aspect-ratio: 1;
+      padding: 0;
+      font-size: inherit;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: #ffd462;
+      box-shadow: 0 3px 0 var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:hover { background: #ffe39b; }
+    button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    button.playing { background: var(--copper); color: white; }
+    button svg {
+      display: block;
+      width: 59%;
+      margin: auto;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke: currentColor;
+      fill: none;
+    }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 5px; }
+    details {
+      border-block: 1px solid var(--pencil);
+      color: #345060;
+      font: 22px/1.76 var(--label);
+      padding-block: .4em;
+    }
+    summary { color: var(--copper); padding-block: .5em; cursor: pointer; font-weight: 600; }
+    details p { margin-bottom: .7em; }
+    a { color: var(--copper); text-underline-offset: .2em; }
+    footer { padding-bottom: .25em; }
+    footer img { mix-blend-mode: multiply; }
+    footer blockquote { color: var(--ink); }
+    @media (min-width: 901px) {
+      .spread > div { font-size: .89em; }
+      .cover figure { align-self: start; margin-top: 1.05em; }
+    }
+    @media (max-width: 1050px) {
+      body { font-size: 31px; }
+    }
+    @media (max-width: 900px) {
+      body { font-size: 27px; }
+      header, details { font-size: 19px; }
+      .spread { display: flex; flex-direction: column; gap: .95em; align-items: stretch; }
+      .spread .lead, .spread .tail { align-self: stretch; }
+      figure { width: 100%; max-width: 530px; margin: auto; }
+      h1 { font-size: 1.82em; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 21px; line-height: 1.75; }
+      header { font-size: 15px; }
+      h1 { font-size: 1.96em; }
+      details { font-size: 16px; }
+    }
+    @media (max-width: 380px) {
+      body { font-size: 19px; }
+      header { font-size: 14px; }
+      h1 { font-size: 1.88em; }
+    }
+    @media print {
+      body { font-size: 17px; background: white; }
+      main { padding: 0; box-shadow: none; }
+      section, footer, figure { break-inside: avoid; }
+      .sea { margin: 0; padding-inline: 0; }
+      .spread { display: grid; }
+      figure { max-width: 310px; }
+      button, details { display: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- Lucide: Volume2, Square
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="voice"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></g>
+    <g id="stop"><rect width="18" height="18" x="3" y="3" rx="2"/></g>
+  </defs>
+</svg>
+<main>
+  <header><span>小猫解释万物</span><span>喵博士的听音笔记</span></header>
+  <article>
+    <section class="spread cover">
+      <div class="lead">
+        <h1><span class="rust">铁</span>和<span class="copper">铜</span>为什么<br>都会生锈？</h1>
+        <p>兔兔，我家屋檐下挂着两只铃铛。风一来，铁铃一声，铜铃一声。</p>
+        <p class="sound"><button hidden type="button" data-sound="eaves" aria-label="听屋檐下的声音" title="听屋檐下的声音"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#voice"/></svg></button><span>叮。当。</span></p>
+        <p>今天，多了第三声。</p>
+      </div>
+      <figure>
+        <img src="assets/scene-1.webp" width="864" height="1080" alt="两只猫耳铃铛挂在屋檐下。左边的铁铃掉下一片红褐色的锈，右边的铜铃泛着青绿。喵博士伸出爪子去接。">
+      </figure>
+      <div class="tail">
+        <p>啪嗒。一片<span class="rust">铁锈</span>落进了我的爪心。</p>
+        <blockquote>“嘿，这只爪子我认得！你老拿它敲我肚皮！”</blockquote>
+        <p>我抬头看了看铜铃。它身上那片<span class="copper">绿绿的铜锈</span>，难道从前也会响？</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>锈片里，谁在说话？</h2>
+      <p>我眯起眼睛，往锈片里瞧。找到了！一只灰扑扑的<b>铁小猫</b>。它原先跟伙伴们肩挨肩，挤在铃铛上。</p>
+      <p>雨一来，铃上就蒙了一层薄薄的水。空气里蓝耳朵的<b class="air">氧气小猫</b>，也溶进了水里。</p>
+      <div class="spread layers">
+        <figure>
+          <img src="assets/scene-2.webp" width="864" height="1080" alt="上图，蓝耳朵的氧气小猫沿着铁锈的裂缝，随水碰到下面的灰色铁小猫。下图，青绿色的小猫紧挽着爪子，氧气小猫趴在外面。">
+        </figure>
+        <div>
+          <p>蓝耳朵有个本事，能接走金属里小得不得了的<b>电子</b>。</p>
+          <p>一只铁小猫松开爪子，留下两颗电子，溜进水里。电子顺着铁铃跑到另一头，正好让水里的蓝耳朵接住。</p>
+          <p>水里多了一群新伙伴，游来游去，又搭起爪子。几番变化，铁小猫跟氧、氢这些伙伴结成了<span class="rust">红褐色的铁锈</span>。</p>
+          <p>瞧，锈里的铁小猫还在，可这一团松松脆脆的，留着好大的缝。水和氧气一挤，下头的铁也能接着生锈。</p>
+        </div>
+      </div>
+      <p>隔壁的铜小猫碰上蓝耳朵，也会交出电子。铜铃先慢慢变暗。日子久了，连海风捎来的盐粒也可能加入进来，跟铜小猫一起结成<span class="copper">青绿色的铜锈</span>。</p>
+      <p>有的铜锈爪挽爪，贴得紧。瞧，把蓝耳朵的脸都挤扁啦，它也很难钻进去。</p>
+      <blockquote>原来，两片锈里都藏着从前响过的铃铛！</blockquote>
+      <p>雨没把锈带来。<strong>铃铛表面的一点点铁和铜，跟氧气和水里的伙伴搭在一起，变成了不同的锈。</strong>铁和铜这样交出电子，就叫作<b>氧化</b>。</p>
+    </section>
+
+    <section class="sea">
+      <h2>海里下起了铁色的雪</h2>
+      <div class="spread">
+        <div class="lead">
+          <p>我问蓝耳朵：“还没有铁铃的时候，你们在哪儿碰见铁小猫呀？”</p>
+          <blockquote>“那会儿？海水里就有呀。”</blockquote>
+        </div>
+        <figure>
+          <img src="assets/scene-3.webp" width="864" height="1080" alt="阳光照着一串蓝绿色的蓝细菌，白色的氧气小猫散开。有一只碰到溶在海水里的铁小猫，红褐色的小团粒像雪一样往下沉。">
+        </figure>
+        <div class="tail">
+          <p>很久很久以前，地球的空气里几乎没有氧气。浅海里住着一串串小不点，叫<b>蓝细菌</b>。它们借着阳光给自己做吃的，还放出了氧气。</p>
+          <p>海水里溶着一种铁，肉眼看不见。它碰上氧气，能变成不容易溶在水里的小颗粒，一团一团，往海底飘。</p>
+        </div>
+      </div>
+      <p>每飘下一点这样的“雪”，就有一点氧气被用掉了。别的东西也在用掉氧气。</p>
+      <p>后来，放出来的氧气比用掉的多了。<strong>大约二十四亿年前，空气里的氧气开始一点点攒起来。</strong>地球这场漫长的变化，叫作<b>大氧化事件</b>。</p>
+      <p>我站在今天的屋檐下，深深吸了一口气。好舒服呀！</p>
+      <blockquote>可在那时候的海底，有个小家伙一见到蓝耳朵就发愁：“今晚又要饿肚子了吗？”</blockquote>
+    </section>
+
+    <section class="mill">
+      <h2>小紫的碗怎么还空着？</h2>
+      <p>那时，海里有许多不用氧气也能活的小生命。有些还特别怕氧气。在我们小猫宇宙里，小紫就是其中一个。</p>
+      <p>它每天摇着小磨，给自己磨米粉。这天，水里多了些蓝耳朵。小紫摇了两圈。</p>
+      <p class="sound"><button hidden type="button" data-sound="jam" aria-label="听小紫的磨" title="听小紫的磨"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#voice"/></svg></button><span>咔嗒，咔嗒，咔……</span></p>
+      <div class="spread">
+        <figure>
+          <img src="assets/scene-4.webp" width="864" height="1080" alt="上面，小紫的磨里装满了米，齿轮中间的铁小猫掉出来了，碗还是空的。下面，泥里的邻居摇着磨，铁小猫好好地坐在齿轮中央，金黄的米粉正落进碗里。">
+        </figure>
+        <div>
+          <blockquote>“小紫，我给你添点儿米吧？”</blockquote>
+          <p>它把装得冒尖儿的米指给我看，又指了指下面的空碗。</p>
+          <p>我趴下去一看。咦，地上那一小团灰扑扑的……<b>怎么这儿也有铁小猫？</b></p>
+          <p>兔兔，你瞧瞧楼下邻居的磨。小紫家这只铁小猫，原先坐在哪儿呀？</p>
+          <p class="sound"><button hidden type="button" data-sound="turn" aria-label="听泥里邻居的磨" title="听泥里邻居的磨"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#voice"/></svg></button><span>咔嗒，咔嗒，咔嗒。</span></p>
+        </div>
+      </div>
+      <p>今天，科学家在地球上一些微生物的身体里，也找到了这样的小磨。它们叫<b>酶</b>，能帮忙把食物变成身体用得上的东西。有的酶里，真的装着几颗<b>铁原子</b>。</p>
+      <p>氧气进来，有一部分会变得特别活泼。要是碰掉了一颗要紧的铁原子，这台小磨就转不动了。</p>
+      <p><strong>米明明堆得冒尖儿，碗里却连一丁点儿米粉也没有。</strong></p>
+      <p>我把添米的勺子慢慢放了下来。</p>
+      <p>楼下的邻居住在海底的泥里。那里有些角落一直没有氧气，它的小磨还在转。</p>
+      <p>那小紫呢？</p>
+      <p>有些怕氧的微生物，身体里还有一套小工具，能把那些特别活泼的家伙一步步变成水。等周围又没了氧气，有的还能<b>修好小磨，接着长大</b>。</p>
+      <blockquote>要是刚修好，下一股水又把氧气带来了呢？</blockquote>
+      <p>唉，那时候的小生命，吃上一顿饭可真不容易啊。</p>
+    </section>
+
+    <details>
+      <summary>给大探险家 · 铃铛和小磨的来历</summary>
+      <p><b>锈里还有“铃铛”吗？</b>锈里保留了原来的一部分金属元素，还多了氧等成分。以潮湿空气中的普通铁为例，铁原子失去电子，成为亚铁离子；溶解氧在另一处与水、电子反应，之后经多步反应形成含铁的氧化物、羟基氧化物等。干燥能减慢这一过程。<a href="https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/metal-objects.html">加拿大文物保护研究所：图 10 的水膜与图 16 的一只铜合金铃</a>。</p>
+      <p><b>铜绿也有好多种。</b>铜在户外常先形成薄薄的氧化层。环境不同，后来形成的绿锈里可能有碱式硫酸铜、碱式氯化铜等。紧密的锈层能减缓腐蚀，但并非所有绿锈都有保护作用。<a href="https://onlinelibrary.wiley.com/doi/10.1155/2012/824365">户外金属暴露研究：铜的变化见图 7</a>。</p>
+      <p><b>海里的雪。</b>溶解的亚铁离子被氧气氧化后可以形成难溶的含铁颗粒，这是古海铁沉积的途径之一。耗氧的不只有铁。大气增氧有过起伏，海洋也没有同时处处充氧。<a href="https://link.springer.com/article/10.1007/s12542-021-00598-z">铁沉积的多种途径</a>；<a href="https://geosci.uchicago.edu/~archer/deep_earth_readings/lyons.2014.early_O2.pdf">早期海洋与大气的氧气变化（PDF）</a>。</p>
+      <p><b>掉了一颗铁。</b>小紫的晚饭是童话。线索来自现代厌氧微生物：例如某些延胡索酸酶里的铁硫簇受活性氧损伤，会失去关键的铁，酶随之失活。这和铁铃长红锈不同。不同微生物的耐受、清除与修复能力各异，不能据此还原某一个古代细胞的经历。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9191689/">厌氧微生物遇到氧气时</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC141827/">一种把超氧阴离子、过氧化氢依次还原成水的防御机制</a>。</p>
+    </details>
+
+    <footer class="spread">
+      <figure>
+        <img src="assets/mind-map.webp" width="864" height="1080" alt="蓝细菌释放氧气。从中间蓝耳朵的氧气小猫沿四支箭头看：潮湿的铁铃长红锈，铜铃生铜绿，海中溶解的铁能形成沉淀，一些怕氧的微生物处理食物的小磨可能受损。">
+      </figure>
+      <div>
+        <h2>风又来了</h2>
+        <blockquote>我们呼吸离不开的氧气，能让雨里的铃铛生锈，也能让小紫的一顿晚饭卡在半路。</blockquote>
+        <p>叮。当。</p>
+        <p>兔兔，我还在等第三声。</p>
+        <p>这回，我盼着它从二十四亿年前的海底传来。</p>
+        <p class="sound"><button hidden type="button" data-sound="wish" aria-label="听喵博士盼着的第三声" title="听喵博士盼着的第三声"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#voice"/></svg></button><span>咔嗒。</span></p>
+      </div>
+    </footer>
+  </article>
+</main>
+<script>
+  // The sound cues are part of the story. Nothing plays until a reader asks.
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  let context, current;
+  function score(ctx, destination, cue) {
+    let end = 0;
+    const start = ctx.currentTime + .03;
+    function tone(offset, hz, duration, level, slide = 1) {
+      const osc = ctx.createOscillator();
+      const amp = ctx.createGain();
+      const time = start + offset;
+      osc.frequency.setValueAtTime(hz, time);
+      osc.frequency.exponentialRampToValueAtTime(hz * slide, time + duration);
+      amp.gain.setValueAtTime(0, time);
+      amp.gain.linearRampToValueAtTime(level, time + .003);
+      amp.gain.exponentialRampToValueAtTime(.0001, time + duration);
+      osc.connect(amp).connect(destination);
+      osc.start(time);
+      osc.stop(time + duration);
+      end = Math.max(end, offset + duration);
+    }
+    function bell(t, pitch) {
+      // Two nearly matching partials give the ringing sound its gentle pulse.
+      tone(t, pitch, 2.35, .115);
+      tone(t, pitch + 3, 1.95, .063);
+      tone(t, pitch * 2.64, 1.18, .048);
+      tone(t, pitch * 4.25, .46, .029);
+      tone(t, pitch * 5.8, .07, .03);
+    }
+    function click(t, hz) {
+      tone(t, hz, .108, .175, .7);
+      tone(t, hz * 2.47, .055, .09, .92);
+      tone(t, hz * 4.3, .046, .055, .86);
+      tone(t + .008, hz * .53, .13, .103, .9);
+    }
+    function turn(t) {
+      click(t, 820);
+      click(t + .18, 528);
+      click(t + .205, 380);
+    }
+    if (cue === 'eaves') {
+      bell(0, 1174);
+      bell(.49, 784);
+      click(1.67, 465);
+      click(1.75, 352);
+    } else if (cue === 'wish') {
+      turn(.22);
+    } else {
+      turn(0);
+      turn(.56);
+      if (cue === 'turn') turn(1.11);
+      else click(1.25, 618);
+    }
+    return end + .08;
+  }
+
+  function silence() {
+    if (!current) return;
+    const { button, output, timer } = current;
+    clearTimeout(timer);
+    output.gain.setTargetAtTime(0, context.currentTime, .007);
+    setTimeout(() => output.disconnect(), 60);
+    button.classList.remove('playing');
+    button.querySelector('use').setAttribute('href', '#voice');
+    button.setAttribute('aria-label', button.title);
+    current = null;
+  }
+
+  if (AudioEngine) {
+    for (const button of document.querySelectorAll('[data-sound]')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const stop = current?.button === button;
+        silence();
+        if (stop) return;
+        try {
+          context ??= new AudioEngine();
+          const output = context.createGain();
+          output.connect(context.destination);
+          current = { button, output };
+          await context.resume();
+          if (current?.output !== output) return;
+          button.classList.add('playing');
+          button.querySelector('use').setAttribute('href', '#stop');
+          button.setAttribute('aria-label', '停止播放');
+          const duration = score(context, output, button.dataset.sound);
+          current.timer = setTimeout(silence, duration * 1000);
+        } catch {
+          if (current?.button === button) silence();
+          button.hidden = true;
+        }
+      });
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
+  }
+</script>
+</body>
+</html>
