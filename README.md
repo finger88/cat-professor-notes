@@ -10,6 +10,7 @@
 
 当前示例：
 
+- `notes/where-do-held-in-farts-go/`：小猫解释万物：屁从哪儿来，憋住了去哪儿？
 - `notes/how-chat-ai-works/`：小猫解释万物：AI 是怎么工作的？
 - `notes/why-my-recorded-voice-sounds-different/`：小猫解释万物：录音里的我，怎么听着不一样？
 - `notes/air-cannon-invisible-push/`：小猫解释万物：空气大炮，是谁推倒了杯子？
