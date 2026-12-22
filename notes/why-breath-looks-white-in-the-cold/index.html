@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>天冷了，为什么会吐出“白烟”？｜小猫解释万物</title>
+  <style>
+    :root {
+      --paper: #fffdf7;
+      --ink: #173747;
+      --lake: #006865;
+      --rust: #b43821;
+      --thread: #a0c8c5;
+      --hand: "Kaiti SC", STKaiti, KaiTi, "PingFang SC", sans-serif;
+      --book: "Songti SC", STSong, "Noto Serif CJK SC", serif;
+      --ui: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #deefed;
+      font: 36px/1.58 var(--hand);
+      line-break: strict;
+      letter-spacing: 0;
+    }
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 0 min(5%, 48px);
+      background: var(--paper);
+      box-shadow: 0 0 36px #183f4910;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: .72em;
+      padding: 1.32em 0 .72em;
+      color: var(--lake);
+      border-bottom: 2px solid;
+      font: 700 22px/1.45 var(--book);
+    }
+    header::after {
+      content: "";
+      flex: 1;
+      height: .43em;
+      background: repeating-linear-gradient(-53deg, transparent 0 5px, #f9bb42 5px 9px);
+    }
+    header span { order: 1; display: flex; gap: .35em; align-items: center; }
+    svg { width: 1.2em; height: 1.2em; }
+    h1, h2, figure, p, blockquote { margin: 0; }
+    h1, h2 {
+      font: 700 1.2em/1.38 var(--book);
+      color: var(--lake);
+      margin-bottom: .36em;
+      text-wrap: balance;
+    }
+    h1 { font-size: 58px; color: var(--ink); line-height: 1.31; }
+    h1 span { display: block; color: var(--rust); }
+    p { text-wrap: pretty; }
+    p + p, p + blockquote, blockquote + p { margin-top: .53em; }
+    blockquote { color: var(--rust); font: 700 .96em/1.61 var(--book); text-wrap: balance; }
+    b { color: #006282; }
+    .sun { color: #984104; }
+    strong {
+      font-weight: 700;
+      background: linear-gradient(transparent 68%, #ffdf729e 68% 94%, transparent 94%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .spread {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: .65em 1em;
+      padding: 1.23em 0;
+      align-items: center;
+    }
+    section + section, details, footer { border-top: 2px dashed var(--thread); }
+    .before { align-self: end; }
+    .after { align-self: start; }
+    .picture { grid-area: 1 / 1 / 3 / 2; }
+    .right { grid-column: 2; }
+    .across { grid-column: 1 / -1; }
+    img { width: 100%; height: auto; display: block; }
+    .photo {
+      position: relative;
+      background: #fff;
+      padding: .24em;
+      box-shadow: 1px 4px 13px #15364226;
+    }
+    .photo::before {
+      content: "";
+      position: absolute;
+      top: -.3em;
+      left: calc(50% - 1.75em);
+      width: 3.5em;
+      height: .67em;
+      background: repeating-linear-gradient(90deg, #7bcfc4df 0 8px, #b0e2d6da 8px 11px);
+      transform: rotate(-5deg);
+      z-index: 1;
+    }
+    figcaption { text-align: center; margin-top: .21em; transform: rotate(-2deg); }
+    del { text-decoration: none; position: relative; }
+    del::after {
+      content: "";
+      position: absolute;
+      top: 47%;
+      left: -.1em;
+      right: -.1em;
+      border-top: .09em solid #cf3822;
+      border-bottom: .06em solid #cf3822;
+      height: .09em;
+      transform: rotate(-24deg);
+    }
+    .window {
+      margin-inline: max(-5.56%, -48px);
+      padding-inline: min(5%, 48px);
+      background: #eaf6f3;
+    }
+    .glass { position: relative; }
+    canvas {
+      position: absolute;
+      width: 92%;
+      height: 64%;
+      top: 13%;
+      left: 4%;
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    canvas[hidden] { display: none; }
+    .tools:not([hidden]) { display: grid; grid-template-columns: repeat(3,1fr); gap: .44em; margin-top: .66em; }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .25em;
+      background: #fffefb;
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      border-radius: 2em;
+      min-height: max(46px,2.52em);
+      padding: .3em .14em;
+      color: var(--ink);
+      font: 700 21px/1.38 var(--ui);
+      letter-spacing: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #breath { background: #ffd058; }
+    @media (hover: hover) {
+      button:enabled:hover { background: #cbebe7; }
+      #breath:hover { background: #ffdc7f; }
+    }
+    button:enabled:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    button:disabled { cursor: default; opacity: .52; box-shadow: none; }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 5px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    details { font: 20px/1.8 var(--ui); padding: .5em 0; }
+    summary { color: var(--lake); cursor: pointer; padding: .45em 0; font-weight: 600; }
+    details p { margin: .48em 0; }
+    a { color: #006282; text-underline-offset: .18em; }
+    footer h2 { color: var(--rust); }
+    footer img { mix-blend-mode: multiply; }
+    footer blockquote { color: var(--ink); font-size: 1.1em; }
+    @media (max-width: 1020px) {
+      body { font-size: 32px; }
+      h1 { font-size: 50px; }
+      button { font-size: 20px; }
+    }
+    @media (max-width: 900px) {
+      body { font-size: 28px; line-height: 1.68; }
+      h1 { font-size: 46px; }
+      .spread { display: flex; flex-direction: column; align-items: stretch; gap: .85em; }
+      .before, .after { align-self: stretch; }
+      .picture { width: 100%; max-width: 510px; margin-inline: auto; }
+      details { font-size: 18px; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 21px; line-height: 1.72; }
+      header { font-size: 15px; }
+      h1 { font-size: 40px; }
+      h2 { font-size: 1.25em; }
+      .spread { padding-block: 1.14em; }
+      button { font-size: 17px; }
+      details { font-size: 16px; }
+    }
+    @media (max-width: 380px) {
+      body { font-size: 19px; }
+      header { font-size: 14px; }
+      h1 { font-size: 35px; }
+      button { font-size: 15px; }
+    }
+    @media print {
+      body { background: white; font-size: 16px; }
+      main { box-shadow: none; padding: 0; }
+      h1 { font-size: 30px; }
+      .spread { display: grid; break-inside: avoid; }
+      .window { background: transparent; margin: 0; padding-inline: 0; }
+      .tools:not([hidden]), canvas, details, #invite { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <!-- Lucide: Camera, Wind, PawPrint, Eraser
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  -->
+  <header>小猫解释万物<span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>喵博士的云相册</span></header>
+  <article>
+    <section class="spread">
+      <div class="before">
+        <h1>天冷了，为什么<span>会吐出“白烟”？</span></h1>
+        <p>兔兔，那天好冷。你和同学在平台上一呼气，嘴边就冒出一团白。爸爸问你，为什么好奇呀？</p>
+        <blockquote>“因为我想知道为什么会吐出这样的白烟，而且这肯定不是真的白烟。”</blockquote>
+      </div>
+      <figure class="picture right photo">
+        <img src="assets/scene-1.webp" width="864" height="1080" alt="红帽子小猫一呼气，嘴边浮出一团白雾。围绿围巾的同学探出头来看，喵博士把相机从天上的云移到了嘴边的小云。">
+        <figcaption>吐出白<del>烟</del></figcaption>
+      </figure>
+      <div class="after">
+        <p>你说得对！我把照片底下的“烟”字划掉了。</p>
+        <p>可我的铅笔尖移到那个“吐”字上，又停住了。</p>
+      </div>
+      <p class="across"><strong>这团白，在嘴里就有了，还是出了嘴才有的？</strong></p>
+    </section>
+
+    <section class="spread">
+      <div class="before">
+        <h2>跟着一口气，往外跑</h2>
+        <p>兔兔，拿舌尖碰一碰嘴巴里面。湿漉漉的吧？空气在你身体里走的那条路，也是暖暖的、湿湿的。</p>
+      </div>
+      <figure class="picture">
+        <img src="assets/scene-2.webp" width="864" height="1080" alt="放大看，嘴边暖气里的蓝色水小猫一只只分散着。到了冷空气里，有的聚成一团又一团，每一团是一颗小水滴。一条尾巴正好搭上了同伴的鼻尖。">
+      </figure>
+      <div class="after">
+        <p>一路上，有些<b>水小猫</b>从水里蹦出来，混进空气，跟着你呼了出来。</p>
+        <p>瞧，靠近嘴巴的那几只，还在各翻各的跟头呢。它们一只只散开的时候，水是气体，叫<b>水蒸气</b>。咱们用眼睛可看不见。</p>
+      </div>
+      <div class="across">
+        <p>哈！这口暖暖的气跟平台上的冷空气一混，很快就凉了下来。水小猫跑得慢了些，碰到一起，就更容易被彼此拉住。</p>
+        <p>一只挨着一只，挤得连尾巴都搭到别人的鼻尖上啦！</p>
+        <p>一大群水小猫挤成一颗极小的水滴。这里一颗，那里一颗，半空中一下子多了好多好多颗。<strong>水蒸气变成小水滴，就叫凝结。</strong></p>
+      </div>
+    </section>
+
+    <section class="spread">
+      <div class="before">
+        <h2>白色打哪儿来？</h2>
+        <p>一颗小水滴，透亮透亮的。怎么这么多颗飘在一起，反倒白了呢？</p>
+        <p>瞧，那个戴绿围巾的小家伙，眼睛里有个亮点。咱们顺着那道光，往回找找看。</p>
+      </div>
+      <figure class="picture right">
+        <img src="assets/scene-3.webp" width="864" height="1080" alt="阳光照到许多透明小水滴上，光小猫被拨向不同的方向。有一只正沿着亮线飞向绿围巾的眼睛。">
+      </figure>
+      <div class="after">
+        <p>是太阳那儿来的<b class="sun">光小猫</b>！它们本来直直地飞。撞上小水滴，方向一变，这只飞上了天，那只呢？嗖，飞进了绿围巾的眼睛！</p>
+      </div>
+      <div class="across">
+        <p>阳光里有红光、黄光、蓝光……小水滴一点儿也不偏心，哪种颜色的光都往四面八方拨。<strong>那么多透明的小水滴，把各种颜色的光一起送进眼睛，看上去就是一团白雾。</strong></p>
+        <p>我想再拍一张。咦，雾淡了！小水滴四下散开，有的又变回了看不见的水蒸气。</p>
+      </div>
+    </section>
+
+    <section class="spread window">
+      <div class="before">
+        <h2>在暖屋里，再哈一口</h2>
+        <p>我回到屋里，对着半空哈了一口气。什么也没看见。</p>
+        <p>红帽子和绿围巾还在窗外，两个小鼻头贴着玻璃。我也凑过去，对着凉凉的玻璃，哈……</p>
+        <blockquote>哎呀，把他俩的脸给哈没了！<span id="invite" hidden>兔兔，帮我把那两个小鼻头擦出来吧。</span></blockquote>
+      </div>
+      <figure class="picture">
+        <div class="glass">
+          <img src="assets/scene-4.webp" width="864" height="1080" alt="隔着窗玻璃，红帽子和绿围巾贴得紧紧的，两只粉红小鼻头就在眼前。窗台上搁着喵博士的相机。">
+          <canvas hidden width="1032" height="898" aria-hidden="true"></canvas>
+        </div>
+        <div hidden class="tools">
+          <button id="breath" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>哈一口</button>
+          <button id="paw" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>按爪印</button>
+          <button id="wipe" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></svg>擦干净</button>
+        </div>
+        <span role="status" class="sr"></span>
+      </figure>
+      <div class="after">
+        <p>原来，<strong>在暖屋里呼出的气也带着水蒸气。</strong>屋里暖，水小猫还分散着。碰上凉玻璃，有些又聚成了小水滴。</p>
+        <p>在平台上，小水滴飘在空中。这一回，它们贴在窗上，难怪能擦出两个小鼻头来。</p>
+      </div>
+    </section>
+
+    <details>
+      <summary>给一起读的大人 · 查一查</summary>
+      <p>一只水小猫代表一个水分子，很多很多个才组成一颗小水滴。图里放大了它们，日常的相机拍不到单个分子。呼出的气体含有水蒸气，遇冷后部分水蒸气凝结，空中可成雾，冷玻璃表面也可起雾。参见<a href="https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson3.html" rel="noreferrer">美国化学会的两个呼气例子</a>。</p>
+      <p>没有一道固定的温度线。呼气和周围空气混合时，降温有利于凝结，水汽也在向四周扩散。空气较干时，不一定能看到明显的白雾。参见<a href="https://van.physics.illinois.edu/ask/listing/1475" rel="noreferrer">伊利诺伊大学物理问答</a>。</p>
+      <p>“拨开”说的是光的散射。画中用金色标出光路，日光里不同颜色的可见光被小水滴散射的程度相近，所以雾在日光下通常显白。参见<a href="https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/why-are-clouds-white" rel="noreferrer">英国气象局：云为什么是白色的</a>。</p>
+    </details>
+  </article>
+
+  <footer class="spread">
+    <div class="before">
+      <h2>照片背面</h2>
+      <p>我的《云相册》里，别的云都是仰着头拍的。只有你和同学发现的这一朵，我得把相机放低，低一点，再低一点。</p>
+    </div>
+    <figure class="picture">
+      <img src="assets/mind-map.webp" width="864" height="1080" alt="一口暖气里有分散的水小猫。左边，遇冷空气，水小猫聚成小水滴，把光拨进眼睛，雾飘在空中。右边，遇到凉玻璃，小水滴留在窗上，雾里印着一个透明的猫爪印。">
+    </figure>
+    <div class="after">
+      <p>我把照片翻过来，写道：</p>
+      <blockquote>一口暖暖的气出了嘴，里面的一部分水蒸气遇冷凝成小水滴，<strong>一朵只有嘴巴那么高的云，就这样长出来了。</strong></blockquote>
+    </div>
+  </footer>
+</main>
+<script>
+  (() => {
+    const glass = document.querySelector('.glass');
+    const canvas = glass.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const tools = document.querySelector('.tools');
+    const paw = document.querySelector('#paw');
+    const wipe = document.querySelector('#wipe');
+    const status = document.querySelector('[role="status"]');
+    const {width, height} = canvas;
+    const moisture = document.createElement('canvas');
+    moisture.width = width;
+    moisture.height = height;
+    const fog = moisture.getContext('2d');
+
+    // Soft rim, dense center and a fine grain of individual beads on the glass.
+    fog.save();
+    fog.scale(width, height);
+    const mist = fog.createRadialGradient(.51, .53, .05, .5, .52, .5);
+    mist.addColorStop(0, 'rgba(244,251,249,.995)');
+    mist.addColorStop(.47, 'rgba(232,246,246,.96)');
+    mist.addColorStop(.71, 'rgba(218,239,243,.79)');
+    mist.addColorStop(.9, 'rgba(225,244,247,.35)');
+    mist.addColorStop(1, 'rgba(240,248,246,0)');
+    fog.fillStyle = mist;
+    fog.fillRect(0,0,1,1);
+    fog.restore();
+    fog.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 24000; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      const r = .55 + Math.random() ** 6 * 3.3;
+      fog.fillStyle = 'rgba(66,140,160,.12)';
+      fog.beginPath();
+      fog.arc(x,y,r,0,2*Math.PI);
+      fog.fill();
+      fog.fillStyle = 'rgba(255,255,255,.69)';
+      fog.beginPath();
+      fog.arc(x - r*.25,y - r*.34,r*.76,0,2*Math.PI);
+      fog.fill();
+    }
+
+    let last = null;
+    let prints = 0;
+    function breathe(animate = true) {
+      last = null;
+      prints = 0;
+      paw.disabled = wipe.disabled = false;
+      canvas.hidden = false;
+      ctx.clearRect(0,0,width,height);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(moisture,0,0);
+      ctx.globalCompositeOperation = 'destination-out';
+      if (animate && canvas.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        canvas.animate([{ opacity: .1, transform: 'scale(.36)' }, { opacity: 1, transform: 'scale(1)' }],
+          {duration: 470, easing: 'ease-out'});
+      }
+      status.textContent = '凉玻璃上起雾了。';
+    }
+
+    function rub(event) {
+      const bounds = canvas.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * width / bounds.width;
+      const y = (event.clientY - bounds.top) * height / bounds.height;
+      ctx.lineWidth = 99;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(last ? last.x : x, last ? last.y : y);
+      ctx.lineTo(x + .01, y);
+      ctx.stroke();
+      last = {x,y};
+    }
+    canvas.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      canvas.setPointerCapture(event.pointerId);
+      last = null;
+      rub(event);
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (last && canvas.hasPointerCapture(event.pointerId)) rub(event);
+    });
+    canvas.addEventListener('lostpointercapture', () => { last = null; });
+
+    function stamp() {
+      ctx.save();
+      ctx.translate(prints ? 769 : 366, 515);
+      ctx.rotate(prints ? .21 : -.21);
+      ctx.beginPath();
+      ctx.moveTo(-100,30);
+      ctx.bezierCurveTo(-130,-23,-29,-117,0,-117);
+      ctx.bezierCurveTo(36,-117,127,-23,100,30);
+      ctx.bezierCurveTo(80,75,30,39,0,39);
+      ctx.bezierCurveTo(-30,39,-80,75,-100,30);
+      ctx.fill();
+      for (const [x,y,a] of [[-128,-96,-.62],[-52,-167,-.2],[52,-167,.2],[128,-96,.62]]) {
+        ctx.beginPath();
+        ctx.ellipse(x,y,35,48,a,0,2*Math.PI);
+        ctx.fill();
+      }
+      ctx.restore();
+      prints++;
+      paw.disabled = prints === 2;
+      status.textContent = prints === 1 ? '爪印里露出红帽子的小鼻头。' : '两个小鼻头都露出来了。';
+    }
+
+    document.querySelector('#breath').addEventListener('click', () => breathe());
+    paw.addEventListener('click', stamp);
+    wipe.addEventListener('click', () => {
+      ctx.clearRect(0,0,width,height);
+      canvas.hidden = true;
+      paw.disabled = wipe.disabled = true;
+      last = null;
+      status.textContent = '玻璃擦干净了，两张笑脸都看得见了。';
+    });
+    breathe(false);
+    tools.hidden = false;
+    document.querySelector('#invite').hidden = false;
+  })();
+</script>
+</body>
+</html>

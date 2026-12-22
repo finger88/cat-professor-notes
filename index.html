@@ -34,46 +34,142 @@
 
     main {
       width: min(1080px, 100%);
+      min-height: 100vh;
       margin: 0 auto;
-      padding: 44px 28px 64px;
+      padding: 32px 28px 64px;
       background: var(--paper);
       box-shadow: 0 0 0 1px rgba(96, 72, 44, .08), 0 24px 80px rgba(96, 72, 44, .16);
     }
 
     .label {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 7px 15px;
       background: var(--mint);
       border: 3px solid rgba(45, 42, 38, .12);
       transform: rotate(-1.2deg);
       color: var(--muted);
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 800;
     }
 
     h1 {
-      margin: 18px 0 16px;
-      font-size: clamp(44px, 7vw, 72px);
-      line-height: 1.05;
+      margin: 16px 0 10px;
+      font-size: 56px;
+      line-height: 1.1;
       letter-spacing: 0;
     }
 
     .intro {
-      margin: 0 0 34px;
+      margin: 0;
+      padding-bottom: 18px;
       color: var(--muted);
-      font-size: 30px;
+      font-size: 23px;
       line-height: 1.55;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    [data-topic="all"] {
+      --tint: var(--mint);
+      --tone: #246550;
+    }
+
+    [data-topic="things"] {
+      --tint: #ffebbb;
+      --tone: #804408;
+    }
+
+    [data-topic="body"] {
+      --tint: #ffded8;
+      --tone: #993b4a;
+    }
+
+    [data-topic="nature"] {
+      --tint: var(--blue);
+      --tone: #225d82;
+    }
+
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: .7fr repeat(3, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      background: var(--paper);
+    }
+
+    .filters button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 6px 2px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      background: var(--tint);
+      color: var(--tone);
+      line-height: 1.3;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filters svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .count {
+      min-width: 2em;
+      padding: 3px 5px;
+      border-radius: 6px;
+      background: #ffffff91;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filters button:hover {
+      border-color: var(--tone);
+    }
+
+    .filters [aria-pressed="true"] {
+      background: var(--tone);
+      color: white;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .filters [aria-pressed="true"] .count {
+      background: #ffffff26;
+    }
+
+    .filters button:focus-visible,
+    .note-card:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
     }
 
     .shelf {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
       gap: 22px;
-      margin-top: 28px;
+      margin-top: 16px;
     }
 
     .note-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 104px;
       overflow: hidden;
       color: inherit;
       text-decoration: none;
@@ -84,11 +180,9 @@
       transition: transform .16s ease, box-shadow .16s ease;
     }
 
-    .note-card:focus,
     .note-card:hover {
       transform: translate(-2px, -2px);
       box-shadow: 11px 11px 0 rgba(201, 79, 104, .18);
-      outline: none;
     }
 
     .note-card img {
@@ -101,227 +195,353 @@
     }
 
     .note-card .body {
-      padding: 22px 22px 26px;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px;
     }
 
     .note-card h2 {
       margin: 0 0 12px;
-      font-size: 32px;
-      line-height: 1.22;
+      font-size: 27px;
+      line-height: 1.3;
       letter-spacing: 0;
+      text-wrap: balance;
     }
 
     .note-card p {
-      margin: 0;
+      margin: 0 0 16px;
       color: var(--muted);
-      font-size: 22px;
+      font-size: 19px;
       line-height: 1.55;
     }
 
     .stamp {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--coral);
-      color: #704235;
-      font-size: 20px;
+      margin-top: auto;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: var(--tint);
+      color: var(--tone);
+      font-size: 16px;
       font-weight: 800;
+    }
+
+    @media (max-width: 920px) {
+      .filters { gap: 8px; }
+      .filters button { gap: 5px; font-size: 18px; }
+      .filters svg { width: 24px; height: 24px; }
+      .count { font-size: 14px; }
+    }
+
+    @media (max-width: 760px) {
+      main { padding: 24px 16px 48px; }
+      .label { font-size: 15px; padding: 5px 10px; }
+      h1 { font-size: 40px; margin: 14px 0 8px; }
+      .intro { font-size: 18px; padding-bottom: 10px; }
+      .filters { gap: 5px; padding: 8px 0; }
+      .filters button {
+        display: grid;
+        grid-template-columns: auto auto;
+        align-content: center;
+        gap: 4px;
+        font-size: 16px;
+      }
+      .filters svg { justify-self: end; }
+      .filters .name { grid-column: 1 / -1; grid-row: 2; }
+      .count { justify-self: start; min-width: 0; padding: 1px 4px; }
+      .shelf { margin-top: 12px; }
+      .note-card h2 { font-size: 25px; }
+      .note-card p { font-size: 18px; }
+    }
+
+    @media (max-width: 380px) {
+      main { padding-inline: 10px; }
+      .filters { gap: 4px; grid-template-columns: .75fr repeat(3, 1fr); }
+      .filters button { font-size: 14px; padding-inline: 0; gap: 2px; }
+      .filters svg { width: 20px; height: 20px; }
+      .count { font-size: 13px; padding-inline: 3px; }
+      h1 { font-size: 36px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <div class="label">Professor Meow Archive</div>
-    <h1>喵博士语录馆</h1>
-    <p class="intro">把一个个“不毛茸茸”的概念，翻译成小猫宇宙里的温暖真理。</p>
+    <header>
+      <div class="label">Professor Meow Archive</div>
+      <h1>喵博士语录馆</h1>
+      <p class="intro">把一个个“不毛茸茸”的概念，翻译成小猫宇宙里的温暖真理。</p>
+    </header>
 
+    <!-- Lucide: LibraryBig, Box, PersonStanding, Droplets. ISC license:
+      Copyright (c) 2026 Lucide Icons and Contributors
+      Permission to use, copy, modify, and/or distribute this software for any
+      purpose with or without fee is hereby granted, provided that the above
+      copyright notice and this permission notice appear in all copies.
+      THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+      WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+      MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+      ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+      WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+      ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+      OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    -->
+    <div class="filters" role="group" aria-label="按问题分类" hidden>
+      <button type="button" data-topic="all">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <rect width="8" height="18" x="3" y="3" rx="1"/>
+          <path d="M7 3v18M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/>
+        </svg>
+        <span class="name">全部</span>
+      </button>
+      <button type="button" data-topic="things">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7l8.7 5 8.7-5M12 22V12"/>
+        </svg>
+        <span class="name">物品和发明</span>
+      </button>
+      <button type="button" data-topic="body">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="5" r="1"/>
+          <path d="m9 20 3-6 3 6M6 8l6 2 6-2M12 10v4"/>
+        </svg>
+        <span class="name">身体和动作</span>
+      </button>
+      <button type="button" data-topic="nature">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05ZM12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>
+        </svg>
+        <span class="name">液体和自然</span>
+      </button>
+    </div>
+
+    <!-- 新文章选一个 data-topic：things / body / nature，分类规则见 README。 -->
     <section class="shelf" aria-label="喵博士语录列表">
-      <a class="note-card" href="notes/why-iron-and-copper-corrode/">
+      <a class="note-card" data-topic="body" href="notes/why-breath-looks-white-in-the-cold/">
+        <img src="notes/why-breath-looks-white-in-the-cold/assets/scene-1.webp" alt="红帽子小猫一呼气，嘴边飘出一团白雾，喵博士赶紧举起相机" style="object-position: center 62%">
+        <div class="body">
+          <h2>天冷了，为什么会吐出“白烟”？</h2>
+          <p>兔兔说，这肯定不是真的烟。喵博士划掉了“烟”字，铅笔尖却停在了“吐”字上。这团白，出了嘴才有吗？</p>
+        </div>
+      </a>
+      <a class="note-card" data-topic="things" href="notes/why-iron-and-copper-corrode/">
         <img src="notes/why-iron-and-copper-corrode/assets/scene-1.webp" alt="铁铃和泛着青绿的铜铃下，喵博士伸爪去接一片红褐色的铁锈" style="object-position: center 68%">
         <div class="body">
           <h2>铁和铜为什么都会生锈？</h2>
           <p>叮。当。屋檐下只挂了两只铃铛，怎么多了第三声？跟着一片铁锈，去二十四亿年前的海底听一听。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/where-do-held-in-farts-go/">
+      <a class="note-card" data-topic="body" href="notes/where-do-held-in-farts-go/">
         <img src="notes/where-do-held-in-farts-go/assets/scene-1.webp" alt="喵博士举起一勺豌豆汤，一只蓝耳朵的空气小猫正扒着勺子边" style="object-position: center 49%">
         <div class="body">
           <h2>屁从哪儿来，憋住了去哪儿？</h2>
           <p>喵博士要给一个屁拍张单人照，怎么来了一群小猫？刚举起相机，出口又关上了！</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/how-chat-ai-works/">
+      <a class="note-card" data-topic="things" href="notes/how-chat-ai-works/">
         <img src="notes/how-chat-ai-works/assets/scene-1.webp" alt="喵博士探头看着红汤碗里的月亮，窗外也有一轮圆月" style="object-position: center 47%">
         <div class="body">
           <h2>AI 是怎么工作的？</h2>
           <p>月亮掉进了汤碗里，小猫拿起了什么？把“汤碗”换成“池塘”，看看聊天 AI 怎样接出不同的故事。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/why-my-recorded-voice-sounds-different/">
+      <a class="note-card" data-topic="body" href="notes/why-my-recorded-voice-sounds-different/">
         <img src="notes/why-my-recorded-voice-sounds-different/assets/scene-1.webp" alt="喵博士哼着摇篮曲，米粒蜷在他下巴底下的红吊床里" style="object-position: center 29%">
         <div class="body">
           <h2>录音里的我，怎么听着不一样？</h2>
           <p>喵博士录下了摇篮曲，米粒却问：“摇篮曲的那个‘摇’呢？”跟着一声“嗯”，找找声音走过的两条路。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/air-cannon-invisible-push/">
+      <a class="note-card" data-topic="things" href="notes/air-cannon-invisible-push/">
         <img src="notes/air-cannon-invisible-push/assets/scene-1.jpg" alt="兔兔比较纸箱空气大炮的两种拍法">
         <div class="body">
           <h2>空气大炮：是谁推倒了杯子？</h2>
           <p>从拍两边到拍上面，跟着空气小猫，追踪手、箱壁和杯子之间看不见的推力接力。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/water-in-a-towel/">
+      <a class="note-card" data-topic="nature" href="notes/water-in-a-towel/">
         <img src="notes/water-in-a-towel/assets/scene-1.webp" alt="水小猫住进衣服，散入空气时带走热量">
         <div class="body">
           <h2>水小猫住进浴巾以后</h2>
           <p>兔兔的三个浴室问号：热水为什么后来凉，浴巾为什么变重，拧到不滴水为什么仍然湿？</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/digestion/">
+      <a class="note-card" data-topic="body" href="notes/digestion/">
         <img src="notes/digestion/assets/scene-1.webp" alt="牙齿小猫嚼碎面包，开启消化之旅">
         <div class="body">
           <h2>消化：吞下去，就算吃完了吗？</h2>
           <p>从兔兔的大嘴花实验出发，跟着一口面包，看看身体怎样拆开、吸收和利用食物。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/why-penis-inflammation/">
+      <a class="note-card" data-topic="body" href="notes/why-penis-inflammation/">
         <img src="notes/why-penis-inflammation/assets/scene-1.jpg" alt="小鸡鸡为什么会发炎">
         <div class="body">
           <h2>小鸡鸡为什么会发炎？</h2>
           <p>发炎是柔软皮肤的求助铃；刺激、小损伤或病菌都可能按响它。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/what-is-in-an-electric-wire/">
+      <a class="note-card" data-topic="things" href="notes/what-is-in-an-electric-wire/">
         <img src="notes/what-is-in-an-electric-wire/assets/scene-1.jpg" alt="电线里面有没有电">
         <div class="body">
           <h2>电线里面有没有电？</h2>
           <p>电线里一直有电荷；电源给出电压、回路完整时，才会出现持续电流。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/water-wrinkled-fingers/">
+      <a class="note-card" data-topic="body" href="notes/water-wrinkled-fingers/">
         <img src="notes/water-wrinkled-fingers/assets/scene-1.webp" alt="手放在水里泡太久为什么会发皱">
         <div class="body">
           <h2>手放在水里泡太久，为什么会发皱？</h2>
           <p>神经请指尖血管收窄，变小的指腹把外层皮肤折成一道道小沟。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/rabbit-action-verbs/">
+      <a class="note-card" data-topic="body" href="notes/rabbit-action-verbs/">
         <img src="notes/rabbit-action-verbs/assets/scene-1.jpg" alt="兔兔的三个动作英文">
         <div class="body">
           <h2>兔兔的三个动作英文</h2>
           <p>让身体先动起来，JUMP、SWIM、FLY 三只英文动作猫就会从记忆里跑出来。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/bathroom-biofilm/">
+      <a class="note-card" data-topic="nature" href="notes/bathroom-biofilm/">
         <img src="notes/bathroom-biofilm/assets/scene-1.jpg" alt="浴室里黏黏滑滑的绿膜是什么">
         <div class="body">
           <h2>浴室里黏黏滑滑的绿膜是什么？</h2>
           <p>它通常叫生物膜：微生物在潮湿表面铺出黏性基质，有藻类参与时还可能变绿。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/limescale-formation-hazards/">
+      <a class="note-card" data-topic="nature" href="notes/limescale-formation-hazards/">
         <img src="notes/limescale-formation-hazards/assets/scene-1.jpg" alt="水垢是怎么产生的有什么危害">
         <div class="body">
           <h2>水垢是怎么产生的？有什么危害？</h2>
           <p>水中的钙镁矿物在加热和蒸发后抱团结晶，留下不毒却会妨碍设备工作的硬壳。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/why-extract-baby-teeth/">
+      <a class="note-card" data-topic="body" href="notes/why-extract-baby-teeth/">
         <img src="notes/why-extract-baby-teeth/assets/scene-1.jpg" alt="为什么要拔乳牙">
         <div class="body">
           <h2>为什么要拔乳牙？</h2>
           <p>乳牙负责守住位置；当自然换班卡住、牙齿生病或受伤时，牙医才会帮恒牙让出安全通道。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/gua-sha-stomach-pain/">
+      <a class="note-card" data-topic="body" href="notes/gua-sha-stomach-pain/">
         <img src="notes/gua-sha-stomach-pain/assets/scene-1.jpg" alt="明明刮的是皮肤肚子里的痛为什么跟着屁跑掉了">
         <div class="body">
           <h2>明明刮的是皮肤，肚子里的痛为什么跟着屁跑掉了？</h2>
           <p>热、药物、休息、触碰和排气接连发生；喵博士教我们区分亲眼观察与确定因果。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/gua-sha-red-to-purple/">
+      <a class="note-card" data-topic="body" href="notes/gua-sha-red-to-purple/">
         <img src="notes/gua-sha-red-to-purple/assets/scene-1.jpg" alt="刮痧后皮肤为什么会从红变紫">
         <div class="body">
           <h2>刮痧后，皮肤为什么会从红变紫？</h2>
           <p>红色来自繁忙的血管公路，紫色来自跑到血管外的红细胞；热猫可能参与，却不是唯一旋钮。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/phone-glow/">
+      <a class="note-card" data-topic="things" href="notes/phone-glow/">
         <img src="notes/phone-glow/assets/scene-1.webp" alt="手机为什么会发光">
         <div class="body">
           <h2>手机为什么会发光</h2>
           <p>电池能量、屏幕像素、红绿蓝小灯和亮度控制一起合作的光之小猫城。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/swimming-float/">
+      <a class="note-card" data-topic="nature" href="notes/swimming-float/">
         <img src="notes/swimming-float/assets/scene-1.jpg" alt="游泳为什么能浮在水上不沉下去">
         <div class="body">
           <h2>游泳为什么能浮在水上不沉下去</h2>
           <p>身体挤开水，小水猫往上托；放松、吸气和划水让漂浮更稳。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/smell-diffusion/">
+      <a class="note-card" data-topic="nature" href="notes/smell-diffusion/">
         <img src="notes/smell-diffusion/assets/scene-1.jpg" alt="味道为什么会自己跑出来">
         <div class="body">
           <h2>味道为什么会自己跑出来</h2>
           <p>爷爷带来的酒味从瓶子里散开，像一群看不见的小味道跑进大家鼻子里。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/grandpa-wine-smell/">
+      <a class="note-card" data-topic="nature" href="notes/grandpa-wine-smell/">
         <img src="notes/grandpa-wine-smell/assets/scene-1.webp" alt="爷爷的酒味为什么会跑遍整个房间">
         <div class="body">
           <h2>爷爷的酒味为什么会跑遍整个房间</h2>
           <p>没有队长的味道小猫随机碰撞、扩散，再被鼻子送成大脑里的气味消息。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/tallest-okra-falls-after-typhoon/">
+      <a class="note-card" data-topic="nature" href="notes/tallest-okra-falls-after-typhoon/">
         <img src="notes/tallest-okra-falls-after-typhoon/assets/scene-1.jpg" alt="台风天之后最高的秋葵为什么倒了">
         <div class="body">
           <h2>台风天之后，最高的秋葵为什么倒了</h2>
           <p>风借了秋葵的高度，雨削弱了根，重力接住了最后的倾斜。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/water-freezes-in-freezer/">
+      <a class="note-card" data-topic="nature" href="notes/water-freezes-in-freezer/">
         <img src="notes/water-freezes-in-freezer/assets/scene-1.jpg" alt="冰箱里的水为什么会冻成冰块">
         <div class="body">
           <h2>冰箱里的水为什么会冻成冰块？</h2>
           <p>冰箱带走热量，水分子慢下来并排成晶格，流动的水就长成了可以握住的冰块。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
-      <a class="note-card" href="notes/why-dark-clouds-look-dark/">
+      <a class="note-card" data-topic="nature" href="notes/why-dark-clouds-look-dark/">
         <img src="notes/why-dark-clouds-look-dark/assets/scene-1.jpg" alt="乌云为什么是乌的">
         <div class="body">
           <h2>乌云为什么是乌的？</h2>
           <p>厚密的云把阳光拨向四面八方，云底收到的光变少，我们便看见了乌云。</p>
-          <span class="stamp">已收录</span>
         </div>
       </a>
     </section>
   </main>
+  <script>
+    const filters = document.querySelector('.filters');
+    const buttons = [...filters.querySelectorAll('button')];
+    const notes = [...document.querySelectorAll('.note-card')];
+    const names = new Map();
+
+    for (const button of buttons) {
+      const topic = button.dataset.topic;
+      const name = button.querySelector('.name').textContent;
+      names.set(topic, name);
+      const group = topic === 'all' ? notes : notes.filter(note => note.dataset.topic === topic);
+      const count = document.createElement('span');
+      count.className = 'count';
+      count.textContent = group.length;
+      button.append(count);
+      button.setAttribute('aria-label', name + '，' + group.length + '篇');
+
+      button.addEventListener('click', () => {
+        // 从书架中途换类时，从新一组的第一篇开始看。
+        const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+        if (headerBottom < 0) window.scrollBy(0, headerBottom);
+        history.replaceState(null, '', '#' + topic);
+        showTopic();
+      });
+    }
+
+    for (const note of notes) {
+      // 直接打开本地首页时，目录链接不会自动解析到文章。
+      if (location.protocol === 'file:' && note.href.endsWith('/')) note.href += 'index.html';
+
+      const topic = note.dataset.topic;
+      if (!names.has(topic) || topic === 'all') {
+        console.warn('请检查文章的 data-topic：', note.getAttribute('href'));
+        continue;
+      }
+      const stamp = document.createElement('span');
+      stamp.className = 'stamp';
+      stamp.textContent = names.get(topic);
+      note.querySelector('.body').append(stamp);
+    }
+
+    function showTopic() {
+      const key = location.hash.slice(1);
+      const topic = names.has(key) ? key : 'all';
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', button.dataset.topic === topic);
+      }
+      for (const note of notes) {
+        note.hidden = topic !== 'all' && note.dataset.topic !== topic;
+      }
+    }
+
+    showTopic();
+    filters.hidden = false;
+    window.addEventListener('hashchange', showTopic);
+  </script>
 </body>
 </html>
