@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>冷热明明相反，为什么耳朵根都会红？｜小猫解释万物</title>
+  <style>
+    :root {
+      --paper: #fffdf6;
+      --ink: #19373c;
+      --teal: #006462;
+      --cold: #036899;
+      --red: #b63721;
+      --line: #a1c7bb;
+      --gold: #ffda62;
+      --hand: "Kaiti SC", STKaiti, KaiTi, "PingFang SC", sans-serif;
+      --book: "Songti SC", STSong, "Noto Serif CJK SC", serif;
+      --ui: "PingFang SC", "Microsoft YaHei", sans-serif;
+      --post: repeating-linear-gradient(118deg, #007f84 0 22px, #fffdf6 22px 32px, #e85939 32px 54px, #fffdf6 54px 64px);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: #e2f1eb;
+      margin: 0;
+      color: var(--ink);
+      font: 36px/1.58 var(--hand);
+      letter-spacing: 0;
+      line-break: strict;
+    }
+    main {
+      max-width: 1080px;
+      padding: 0 min(5%, 44px);
+      background: var(--paper);
+      margin: auto;
+      box-shadow: 0 0 42px #08565b14;
+    }
+    main::before, main::after {
+      content: "";
+      display: block;
+      background: var(--post);
+      height: 10px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6em;
+      padding: 1.35em 0 .35em;
+      color: var(--teal);
+      font: 700 22px/1.4 var(--book);
+    }
+    header::before { content: ""; flex: 1; border-top: 2px dotted var(--line); }
+    header span:first-child { order: -1; }
+    header span:last-child { color: var(--red); }
+    h1, h2, p, figure, blockquote { margin: 0; }
+    h1, h2, blockquote { font: 700 1.16em/1.4 var(--book); text-wrap: balance; }
+    h1 { font-size: 46px; }
+    h1 span { display: block; }
+    h1 em, .hot { font-style: normal; color: var(--red); }
+    h1 em:first-child, .cold { color: var(--cold); }
+    h2, b { color: var(--teal); }
+    h1 + p, h2 + p, p + p { margin-top: .5em; }
+    p { text-wrap: pretty; }
+    strong {
+      font-weight: 700;
+      background: linear-gradient(transparent 67%, #ffde72aa 67% 93%, transparent 93%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .spread {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .55em 1em;
+      align-items: center;
+      padding: 1.15em 0;
+    }
+    .opening { padding-top: .72em; }
+    .spread + .spread, details, footer { border-top: 2px dashed var(--line); }
+    .start { align-self: end; }
+    .end { align-self: start; }
+    .spread > figure { grid-area: 1 / 1 / 3 / 2; }
+    .right > figure { grid-column: 2; }
+    .wide { grid-column: 1 / -1; }
+    img { width: 100%; height: auto; display: block; }
+    .print {
+      background: white;
+      padding: .19em;
+      box-shadow: 0 2px 5px #183a3524, 0 6px 18px #183a350d;
+    }
+    .opening .print { transform: rotate(-1.6deg); position: relative; }
+    .opening .print::after {
+      content: "";
+      position: absolute;
+      width: 29%;
+      height: 5%;
+      left: 35%;
+      top: -2.6%;
+      transform: rotate(4deg);
+      background: #ffda62bd;
+    }
+    .aside { color: var(--red); font-weight: 700; }
+    .choice {
+      display: flex;
+      margin: .65em auto 0;
+      font: 600 21px/1.5 var(--ui);
+      color: var(--teal);
+      gap: 4px;
+      padding: 4px;
+      background: #dfefe9;
+      border-radius: 7px;
+    }
+    .choice label {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 44px;
+      flex: 1;
+      padding: .3em;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .choice label:has(:checked) { color: white; background: var(--teal); }
+    .choice label:has(:focus-visible), summary:focus-visible, a:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+    .second { display: none; }
+    .wind:has(#wider:checked) .first { display: none; }
+    .wind:has(#wider:checked) .second { display: block; }
+    .care { font-size: .88em; color: var(--teal); }
+    details { padding: 1.1em 0; font: 23px/1.75 var(--ui); }
+    summary { cursor: pointer; color: var(--teal); font-weight: 700; }
+    details p { margin-top: .75em; }
+    a { color: #005d83; text-underline-offset: .16em; }
+    footer { padding: 1em 0 1.4em; }
+    footer > p { margin-top: .4em; }
+    .map { margin: .8em auto; max-width: 780px; }
+    .sheet { position: relative; overflow: hidden; }
+    .letter {
+      position: absolute;
+      inset: 0 27.5% 0 0;
+      background: #f6f3d8;
+      border-right: 3px solid #d2bb82;
+      transform: translateX(-101%);
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 1em;
+      font: 700 1em/1.65 var(--hand);
+      text-align: center;
+      color: var(--teal);
+    }
+    .letter::before, .letter::after {
+      content: "";
+      height: 9px;
+      width: 100%;
+      position: absolute;
+      background: var(--post);
+      top: 0;
+    }
+    .letter::after { top: auto; bottom: 0; }
+    .letter span { border-bottom: 2px solid #d1c292; width: 80%; }
+    .letter span:last-child { font-size: .85em; color: var(--red); }
+    .map:has(#ears:checked) .letter { transform: translateX(0); }
+    .map .choice { max-width: 500px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .letter { transition: transform .4s ease-in-out; }
+    }
+    blockquote { margin-top: .65em; color: var(--red); font-size: 1.1em; line-height: 1.58; }
+    @media (max-width: 1060px) {
+      body { font-size: 30px; }
+      h1 { font-size: 39px; }
+      details, header { font-size: 20px; }
+    }
+    @media (max-width: 920px) {
+      body { font-size: 26px; }
+      h1 { font-size: 33px; }
+      .choice { font-size: 18px; }
+    }
+    @media (max-width: 780px) {
+      body { font-size: 24px; }
+      main { max-width: 610px; }
+      header { font-size: 17px; padding: .9em 0 .25em; }
+      main::before, main::after { height: 7px; }
+      h1 { font-size: 36px; }
+      .spread { display: flex; flex-direction: column; align-items: stretch; gap: .68em; }
+      .start, .end { align-self: stretch; }
+      .opening { padding-top: .58em; }
+      .spread > figure { width: 100%; max-width: 450px; margin: .12em auto; }
+      .opening > figure { width: 96.5%; }
+      details { font-size: 17px; }
+    }
+    @media (max-width: 460px) {
+      body { font-size: 21px; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 25px; }
+      header, .choice, details { font-size: 16px; }
+      .choice { margin-top: .55em; }
+      .letter { font-size: 19px; }
+      .care { font-size: 19px; }
+    }
+    @media (max-width: 373px) {
+      body { font-size: 19px; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 22px; }
+      .letter, .care { font-size: 17px; }
+      header, details { font-size: 15px; }
+    }
+    @supports not selector(:has(*)) {
+      .choice { display: none; }
+      .second { display: block; margin-top: .6em; }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      body { background: white; font-size: 15pt; }
+      main { padding: 0; box-shadow: none; max-width: none; }
+      .spread { display: grid; padding: 12pt 0; gap: .4em 1em; break-inside: avoid; }
+      h1 { font-size: 20pt; }
+      header, details { font-size: 11pt; }
+      .choice, .letter { display: none; }
+      .wind .print { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+      .wind .print img { display: block !important; }
+      .map { max-width: 95mm; }
+      .opening .print { transform: none; }
+      footer, figure, details p { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><span>小猫解释万物</span><span>喵博士的邮局</span></header>
+  <article>
+    <section class="spread opening">
+      <div class="start">
+        <h1><em>冷</em><em>热</em>明明相反，<span>为什么耳朵根都会红？</span></h1>
+        <p>兔兔，你发现自己的耳朵根，热了会红，冷了也会红。</p>
+        <p>我照着画了两张明信片。热的那张要贴太阳，冷的那张要贴雪花。</p>
+      </div>
+      <figure class="print">
+        <img src="assets/scene-1.webp" width="865" height="1080" alt="喵博士举着太阳邮票，雪花邮票粘在鼻尖。桌上的两张明信片上，耳朵和脸接在一起的地方都红红的。">
+      </figure>
+      <div class="end">
+        <p><span class="aside">阿嚏！</span>两张明信片打了个转，雪花飞到了我鼻尖上。</p>
+        <p>左边红，右边也红。<strong>哪张该贴太阳来着？</strong></p>
+      </div>
+    </section>
+
+    <section class="spread right">
+      <div class="start">
+        <h2 class="hot">热起来，邮路变宽了</h2>
+        <p>我把耳朵根画大，再画大。瞧，皮肤底下藏着一条条会变宽、变窄的邮路。你们叫它们<b>血管</b>。</p>
+        <p>顺着血流打滚的，是<b>红细胞小猫</b>。看，白尾尖正跟伙伴们并排漂呢。哎，他翻了个肚皮朝天！</p>
+      </div>
+      <figure class="print">
+        <img src="assets/scene-2.webp" width="865" height="1080" alt="太阳邮票旁，耳朵根泛红。放大的血管很宽，许多红细胞小猫能并排通过，白尾尖在翻跟头。">
+      </figure>
+      <div class="end">
+        <p>身体热起来，皮肤里的小血管常会<b class="hot">放松、变宽</b>。更多血液流过，把身体里的热带到皮肤，帮身体散热。</p>
+      </div>
+      <p class="wide">红细胞里有红红的<b class="hot">血红蛋白</b>。靠近皮肤表面的血多了，<strong>血的红色就更容易透出来。</strong></p>
+    </section>
+
+    <section class="spread">
+      <div class="start">
+        <h2 class="cold">刚一冷，果然反过来了</h2>
+        <p>刚受冷时，皮肤里的小血管通常先<b class="cold">收紧、变窄</b>。白尾尖和朋友只能一前一后地漂过去了。</p>
+        <p>流到皮肤的血少了，散出去的热也少了。这样能保暖，耳朵根的颜色倒可能淡一些。</p>
+        <p class="aside">那，兔兔看到的红呢？</p>
+      </div>
+      <figure class="wind">
+        <div class="print">
+          <img class="first" src="assets/scene-3.webp" width="865" height="1080" alt="雪花邮票下吹着冷风，邮路收窄，红细胞小猫隔得很远，耳朵根颜色较淡。">
+          <img class="second" src="assets/scene-3b.webp" width="865" height="1080" alt="同样的冷风里，血管有时会暂时放宽，经过的小猫比刚才多，耳朵根也可能泛红。">
+        </div>
+        <figcaption class="choice" role="group" aria-label="冷风里的两种可能">
+          <label><input type="radio" name="wind" checked>路还窄着</label>
+          <label><input type="radio" name="wind" id="wider">暂时变宽</label>
+        </figcaption>
+      </figure>
+      <div class="end">
+        <p>我刚把红铅笔放下，又捡了回来。<strong>冷风还在吹呀！</strong></p>
+        <p>在很冷的风里待了一阵，邮路可能还窄着。可有时候，耳朵上的一些小血管也会<b class="cold">暂时松一松</b>。</p>
+      </div>
+      <p class="wide">要是路宽了些，白尾尖又能和伙伴并排了。流过这里的血比刚才多了些，给耳朵捎来一点暖。<strong>耳朵还凉着，也可能透出红来。</strong></p>
+    </section>
+
+    <section class="spread right">
+      <div class="start">
+        <h2>这回，风在窗外</h2>
+        <p>我又画了一张小屋邮票。</p>
+        <p>比如从冷地方走进暖屋，耳朵开始<b>回暖</b>。原本收紧的小血管可以慢慢放松，流到皮肤的血又多起来，红色也可能<b>这时才显出来</b>。</p>
+      </div>
+      <figure class="print">
+        <img src="assets/scene-4.webp" width="865" height="1080" alt="寒风在窗外。屋里的喵博士举起小屋明信片，画上血管重新放宽，耳朵根泛红。雪花邮票这次粘在他的耳朵尖上。">
+      </figure>
+      <div class="end">
+        <p>雪花那张，耳朵<b class="cold">还在受冷</b>。小屋这张，耳朵<b>已经在回暖</b>。兔兔，光凭那点红，我可猜不出你那回是怎么回事。</p>
+        <p class="aside">咦？我鼻尖上的雪花呢？</p>
+      </div>
+      <p class="wide care">不用特意去冻耳朵。天冷时要护好耳朵，冻得发红、疼或发麻，就赶快到暖和的地方，告诉大人，别搓耳朵。</p>
+    </section>
+
+    <details id="sources">
+      <summary>给一起读的大人 · 科学依据与边界</summary>
+      <p><b>兔兔提供的是对照。</b>热时和冷时都曾看到耳根发红。并不知道是在受冷的哪一刻看到、是否已开始回暖。邮局、冷风和暖屋都是故事里的例子，不是对当时经历的还原或诊断。</p>
+      <p><b>为什么能看见红？</b>皮肤浅层血管里有多少血，血红蛋白携带多少氧，都会影响颜色。冷中即使血流仍低，皮肤也可能显红。画里的小猫是红细胞，邮路宽窄和小猫数量只作示意，不能按红的深浅推算流量或温度。见<a href="https://www.sciencedirect.com/topics/immunology-and-microbiology/skin-blood-vessel">《心血管生理学》第十版的皮肤循环节选</a>。</p>
+      <p><b>热与初冷。</b>热时皮肤血流增加，有利于把体内的热带到体表；环境比皮肤凉时，热量更容易散出去。刚受冷时常见的是血管收缩、皮肤血流减少，帮助保存体热。全身调节和局部温度都起作用，个别部位的反应不必完全一致。见<a href="https://pubmed.ncbi.nlm.nih.gov/33537396/">皮肤散热综述</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/30454589/">冷时保温综述</a>和<a href="https://pubmed.ncbi.nlm.nih.gov/20522732/">局部温度调节综述</a>。</p>
+      <p><b>仍在受冷。</b>在较强、持续的局部寒冷刺激下，耳等部位有时会出现短暂的冷诱导血管舒张。血流可从收缩时的低点回升，也可能持续偏低。<a href="https://www.coemed.org/files/stanags/02_AJMEDP/AJMedP-4-2_SRD_EDA_V1_E.pdf#page=19">TB MED 508 正文第 9 页</a>明确提到耳，但图 2-3 画的是手指；<a href="https://stacks.cdc.gov/view/cdc/213590/cdc_213590_DS1.pdf#page=2">《欧洲应用生理学杂志》论文引言</a>列出多种反应。不能套用固定分钟数，也不能把耳部的一般资料当作孩子耳根的实测。</p>
+      <p><b>回暖是另一种情境。</b>冷刺激减弱后，血管可舒张，血流恢复或短时增加。<a href="https://pubmed.ncbi.nlm.nih.gov/9253681/">一项人体局部冷却与恢复期研究</a>分别记录了仍在冷却和结束冷却后的血流变化，测的是成人小腿，不能据此推断兔兔当时的原因。</p>
+      <p><b>保护耳朵。</b>严寒中发红或疼痛可能是冻伤的早期信号。及时避寒，不搓揉、不直接烘烤。如有麻木、皮肤发白或发灰发黄、异常发硬或蜡样改变等疑似冻伤表现，应尽快就医。参见<a href="https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html">美国疾控中心的冻伤提示</a>。</p>
+    </details>
+  </article>
+
+  <footer>
+    <h2>把明信片倒着读</h2>
+    <p>从左往右，每一行都是一种可能，不用四行都走一遍。可要是从右往左，光看耳朵根的颜色，我能把邮票一张张贴回去吗？</p>
+    <figure class="map">
+      <div class="sheet">
+        <img src="assets/mind-map.webp" width="865" height="1080" alt="四种可能，并非必经的四步：热时常变宽，可发红；刚受冷常收窄，颜色可能变淡；仍冷时有时短暂变宽，可发红；回暖时血流恢复，也可发红。">
+        <div class="letter" aria-hidden="true"><span>寄给兔兔</span><span>从小猫宇宙寄出</span></div>
+      </div>
+      <figcaption class="choice" role="group" aria-label="明信片的两种看法">
+        <label><input type="radio" name="cover" checked>整张明信片</label>
+        <label><input type="radio" name="cover" id="ears">只看耳朵</label>
+      </figcaption>
+    </figure>
+    <blockquote>冷热明明相反，耳朵根却都可能透出血液的红。<strong>那一点红里，可没写着温度。</strong></blockquote>
+    <p>背面我留白了。兔兔，下回要是碰巧又看见了，你会在耳朵旁边画上什么呢？</p>
+  </footer>
+</main>
+</body>
+</html>

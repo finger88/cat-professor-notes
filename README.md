@@ -24,6 +24,7 @@
 
 ## 当前文章
 
+- `notes/why-ears-turn-red-in-heat-and-cold/`：小猫解释万物：冷热明明相反，为什么耳朵根都会红？
 - `notes/why-breath-looks-white-in-the-cold/`：小猫解释万物：天冷了，为什么会吐出“白烟”？
 - `notes/why-iron-and-copper-corrode/`：小猫解释万物：铁和铜为什么都会生锈？
 - `notes/where-do-held-in-farts-go/`：小猫解释万物：屁从哪儿来，憋住了去哪儿？
